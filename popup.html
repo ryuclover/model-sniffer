@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui, sans-serif; width: 400px; margin: 0; padding: 12px; background: #1b1b1f; color: #eee; }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  .bar { display: flex; gap: 6px; margin-bottom: 8px; }
+  #scan { flex: 1; padding: 9px; font-size: 13px; font-weight: 600; }
+  #status { color: #9ad; font-size: 11px; min-height: 14px; margin-bottom: 8px; }
+  .item { background: #2a2a30; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+  .name { font-weight: 600; word-break: break-all; }
+  .tag { display: inline-block; background: #3a3a44; color: #cde; border-radius: 3px; padding: 0 5px; font-size: 10px; margin-right: 4px; text-transform: uppercase; }
+  .tag.k { background: #2e6e45; color: #fff; }
+  .meta { color: #999; font-size: 11px; margin: 4px 0 6px; }
+  button { background: #2e9e4f; color: #fff; border: 0; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+  button.sec { background: #44444c; }
+  .empty { color: #999; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>Modelos 3D nesta aba</h1>
+  <div class="bar">
+    <button id="scan">Capturar neste site</button>
+    <button id="all" class="sec" hidden>Baixar todos</button>
+    <button id="local" class="sec">Abrir .meshy</button>
+    <input id="meshyFile" type="file" accept=".meshy" hidden>
+    <button id="clear" class="sec">Limpar</button>
+    <button id="pin" class="sec" title="Abre numa janela separada que não fecha ao clicar fora">Manter aberta</button>
+  </div>
+  <div id="status"></div>
+  <div id="list"></div>
+  <script src="shared.js"></script>
+  <script src="meshopt.js"></script>
+  <script src="compatible-glb.js"></script>
+  <script src="meshy.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
