@@ -110,8 +110,13 @@ async function saveGlb(buffer, name) {
   }
 }
 
-async function download(it) {
-  const convert = it.kind === "meshy";
+function normalizeItem(it) {
+  const name = (it.name || "").replace(/\.meshy\.grande\?$/i, ".meshy");
+  if (it.kind !== "meshy" && extKind(it.url || "") !== "meshy" && !/\.meshy$/i.test(name)) return it;
+  return { ...it, kind: "meshy", name: name || guessName(it.url || "", "meshy") };
+}
+
+async function download(it, convert = it.kind === "meshy") {
   const name = convert ? glbName(it.name) : safeName(it.name);
   try {
     if (convert) setStatus("Convertendo para GLB…");
@@ -140,7 +145,7 @@ async function download(it) {
 async function render() {
   const k = "tab_" + tabId;
   const data = await chrome.storage.session.get(k);
-  currentItems = data[k] || [];
+  currentItems = (data[k] || []).map(normalizeItem);
   const listEl = $("list");
   $("all").hidden = currentItems.length < 2;
 
@@ -165,9 +170,17 @@ async function render() {
     st.className = "tag"; st.textContent = it.source;
     meta.append(kt, st, fmt(it.size));
     const dl = document.createElement("button");
-    dl.textContent = it.kind === "meshy" ? "Baixar GLB" : "Baixar";
+    dl.textContent = it.kind === "meshy" ? "Baixar como GLB" : "Baixar";
     dl.onclick = () => download(it);
     div.append(name, meta, dl);
+    if (it.kind === "meshy") {
+      const original = document.createElement("button");
+      original.className = "sec";
+      original.style.marginLeft = "6px";
+      original.textContent = "Baixar .meshy";
+      original.onclick = () => download(it, false);
+      div.append(original);
+    }
     if (!it.blobId) {
       const cp = document.createElement("button");
       cp.className = "sec"; cp.style.marginLeft = "6px"; cp.textContent = "Copiar URL";
