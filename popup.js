@@ -201,18 +201,30 @@ async function scan() {
   }
 }
 
-$("local").onclick = () => $("meshyFile").click();
-$("meshyFile").onchange = async () => {
-  const input = $("meshyFile");
-  const file = input.files[0];
-  input.value = "";
-  if (!file) return;
+const fileInput = $("meshyFile");
+const pickFile = $("local");
+const convertFile = $("convert");
+
+pickFile.onclick = () => fileInput.click();
+fileInput.onchange = () => {
+  const file = fileInput.files[0];
+  $("selectedFile").textContent = file?.name || "";
+  $("selectedFile").title = file?.name || "";
+  convertFile.disabled = !file;
+};
+
+convertFile.onclick = async () => {
+  const file = fileInput.files[0];
+  if (!file || convertFile.disabled) return;
+  pickFile.disabled = convertFile.disabled = true;
   try {
     setStatus("Convertendo para GLB…");
     await saveGlb(await file.arrayBuffer(), glbName(file.name));
     setStatus("Download do GLB iniciado.");
   } catch (error) {
     setStatus("Falha na conversão. " + error.message);
+  } finally {
+    pickFile.disabled = convertFile.disabled = false;
   }
 };
 $("scan").onclick = scan;

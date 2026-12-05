@@ -14,6 +14,9 @@
   .tag.k { background: #2e6e45; color: #fff; }
   .meta { color: #999; font-size: 11px; margin: 4px 0 6px; }
   button { background: #2e9e4f; color: #fff; border: 0; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+  .local { align-items: center; }
+  #selectedFile { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button:disabled { opacity: 0.5; cursor: default; }
   button.sec { background: #44444c; }
   .empty { color: #999; line-height: 1.5; }
 </style>
@@ -23,12 +26,16 @@
   <div class="bar">
     <button id="scan">Capturar neste site</button>
     <button id="all" class="sec" hidden>Baixar todos</button>
-    <button id="local" class="sec">Abrir .meshy</button>
-    <input id="meshyFile" type="file" accept=".meshy" hidden>
     <button id="clear" class="sec">Limpar</button>
     <button id="pin" class="sec" title="Abre numa janela separada que não fecha ao clicar fora">Manter aberta</button>
   </div>
-  <div id="status"></div>
+  <div class="bar local">
+    <button id="local" class="sec">Abrir .meshy</button>
+    <input id="meshyFile" type="file" accept=".meshy" hidden>
+    <button id="convert" disabled>Converter</button>
+    <span id="selectedFile" aria-live="polite"></span>
+  </div>
+  <div id="status" role="status"></div>
   <div id="list"></div>
   <script src="shared.js"></script>
   <script src="meshopt.js"></script>
